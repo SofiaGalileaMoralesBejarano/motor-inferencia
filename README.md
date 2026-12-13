@@ -7,10 +7,12 @@
 
 # Motor de Inferencia - 3er Parcial Sistema Experto de Compras
 
-Este proyecto extiende el motor de inferencia lógico agregando encadenamiento hacia adelante,encadenamiento hacia atrás e interfaz de voz en español, aplicado a un dominio de decisión de compras 
+# Motor de Inferencia - 3er Parcial: Sistema Experto de Compras
+
+Este proyecto extiende un motor de inferencia lógico agregando **encadenamiento hacia adelante**, **encadenamiento hacia atrás** e **interfaz de voz en español**, aplicado a un dominio de toma de decisiones de compras.
 
 ## Requisitos e Instalación
-1. Tener instalado **Python 3.8 o superior**.
+1. Tener instalado **Python 3.10 o superior**.
 2. Instalar las librerías de reconocimiento y síntesis de voz:
 ```bash
 pip install SpeechRecognition pyttsx3 pyaudio
@@ -18,21 +20,22 @@ pip install SpeechRecognition pyttsx3 pyaudio
 
 ## Cómo ejecutar
 ```bash
-python "motor inferencia.py"
+python motor_inferencia.py
 ```
 
+## Base de Conocimiento (Dominio de Compras)
+* **Hechos iniciales:** `ya me pagaron`, `es fin de semana`, `hay descuentos`, `necesito tenis`.
+* **Reglas:**
+  * **R1:** SI `ya me pagaron` ENTONCES `tengo dinero`
+  * **R2:** SI `tengo tarjeta` Y `hay meses sin intereses` ENTONCES `tengo credito disponible`
+  * **R3:** SI `tengo dinero` Y `es fin de semana` ENTONCES `voy a la plaza`
+  * **R4:** SI `voy a la plaza` Y `hay descuentos` ENTONCES `voy de compras`
+  * **R5:** SI `voy de compras` Y `necesito tenis` ENTONCES `compro tenis nuevos`
+  * **R6:** SI `voy de compras` Y `tengo dinero` ENTONCES `compro ropa nueva`
+  * **R7:** SI `tengo credito disponible` Y `es buen fin` ENTONCES `compro electronica`
+  * **R8:** SI `compro ropa nueva` Y `hay promocion bancaria` ENTONCES `recibo cashback`
+
 ## Cómo usar las funcionalidades
-
-### 1. Encadenamiento hacia ADELANTE (Opción 1)
-* A partir de los hechos iniciales (`ya me pagaron`, `es fin de semana`, `hay descuentos`), el motor evalúa todas las reglas disponibles y dispara en orden las que se cumplen hasta deducir todo el conocimiento posible (`tengo dinero` → `voy a la plaza` → `voy de compras` → `compro ropa nueva`).
-* Muestra en pantalla y lee en voz alta el orden exacto en que se dispara cada regla.
-
-### 2. Encadenamiento hacia ATRÁS (Opciones 2 y 3)
-* Permite consultar si una meta es demostrable (por ejemplo: `voy de compras` o `compro ropa nueva`).
-* **Opción 2:** Se escribe la meta por teclado.
-* **Opción 3:** Se dicta la meta por micrófono.
-* El sistema retrocede buscando las reglas y submetas necesarias hasta comprobar si la meta es verdadera o falsa, explicándolo en consola y por voz.
-
-### 3. Interfaz de Voz (Opciones 3 y 4)
-* **Entrada por voz (`SpeechRecognition`):** Permite dictar metas para demostrar (Opción 3) o agregar nuevos hechos a la base de conocimiento mediante el micrófono (Opción 4, ej. *"tengo tarjeta"*).
-* **Salida por voz (`pyttsx3`):** El sistema narra en tiempo real las reglas disparadas, los hechos agregados y los resultados finales.
+1. **Encadenamiento hacia ADELANTE (Opción 1):** Deduce todo el conocimiento posible a partir de los hechos iniciales (`R1 -> R3 -> R4 -> R5 -> R6`), narrando en voz alta cada regla disparada.
+2. **Encadenamiento hacia ATRÁS (Opciones 2 y 3):** Permite consultar si una meta es demostrable escribiéndola (Opción 2) o dictándola por micrófono (Opción 3), por ejemplo: *"compro ropa nueva"* o *"compro electronica"*.
+3. **Interfaz de Voz y Gestión de Hechos (Opciones 3, 4 y 5):** Permite dictar metas o agregar nuevos hechos por micrófono (ej. *"es buen fin"*) para alterar las deducciones del sistema en tiempo real.

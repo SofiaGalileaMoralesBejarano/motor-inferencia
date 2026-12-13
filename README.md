@@ -7,18 +7,15 @@
 
 # Motor de Inferencia - 3er Parcial Sistema de Compras
 
-
 Proyecto para el 3er parcial donde se le agregaron encadenamiento hacia adelante, encadenamiento hacia atrás e interfaz de voz al motor de inferencia. El dominio que elegí es para decidir si salgo de compras y qué puedo comprar según mi presupuesto y promociones.
 
 ## Instalación
 
-Necesitas Python 3.10 o superior e instalar estas librerías para el micrófono y la voz:
+Se necesitaa Python 3.10 o superior e instalar estas librerías para el micrófono y la voz:
 
 ```bash
 pip install SpeechRecognition pyttsx3 pyaudio
 ```
-
-*(Nota: si `pyaudio` marca error al instalar en Windows, prueba con `pip install pipwin` y luego `pipwin install pyaudio`).*
 
 ## Ejecución
 
